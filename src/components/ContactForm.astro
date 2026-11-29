@@ -1,0 +1,72 @@
+---
+// Formspree űrlap. A végpont: site.json -> contact.formspreeEndpoint
+import { site, formConfigured } from '../lib/site';
+const ok = formConfigured();
+const field = 'mt-1.5 block w-full border-2 border-ink/80 bg-surface px-4 py-3 text-base text-ink placeholder:text-muted/70 focus:border-primary focus:outline-none';
+const label = 'font-heading text-sm font-bold';
+---
+<form id="contact-form" action={site.contact.formspreeEndpoint} method="POST" class="space-y-5" novalidate={false}
+  data-success={site.contact.formSuccessMessage} data-error={site.contact.formErrorMessage}>
+  {!ok && (
+    <p class="border-l-4 border-accent bg-accent/25 p-3 text-sm">
+      <strong>Fejlesztői megjegyzés:</strong> a Formspree végpont még nincs beállítva (site.json → contact.formspreeEndpoint). Lásd: UJ-UGYFEL.md.
+    </p>
+  )}
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label class="block">
+      <span class={label}>Név *</span>
+      <input class={field} type="text" name="name" autocomplete="name" required />
+    </label>
+    <label class="block">
+      <span class={label}>Telefonszám *</span>
+      <input class={field} type="tel" name="phone" autocomplete="tel" inputmode="tel" required />
+    </label>
+  </div>
+  <label class="block">
+    <span class={label}>E-mail</span>
+    <input class={field} type="email" name="email" autocomplete="email" />
+  </label>
+  <label class="block">
+    <span class={label}>Miben segíthetünk?</span>
+    <select class={field} name="topic">
+      {site.contact.formTopics.map((t) => <option>{t}</option>)}
+    </select>
+  </label>
+  <label class="block">
+    <span class={label}>Üzenet *</span>
+    <textarea class={field} name="message" rows="5" required placeholder="Pl. autó típusa, évjárata és a tapasztalt hiba"></textarea>
+  </label>
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+  <input type="hidden" name="_subject" value={`Új üzenet a weboldalról – ${site.business.name}`} />
+  <label class="flex items-start gap-3 text-sm">
+    <input type="checkbox" name="adatkezeles_elfogadva" value="igen" required class="mt-1 h-5 w-5 shrink-0 accent-[var(--brand-primary)]" />
+    <span>Elolvastam és elfogadom az <a href="/adatkezeles" class="underline decoration-primary decoration-2 underline-offset-2">adatkezelési tájékoztatót</a>. *</span>
+  </label>
+  <button type="submit" class="btn btn-primary w-full text-lg sm:w-auto">Üzenet küldése →</button>
+  <p id="form-status" role="status" aria-live="polite" class="hidden border-l-4 p-3 font-medium"></p>
+</form>
+<script>
+  // Progresszív fejlesztés: JS-sel az oldalon maradunk, JS nélkül a Formspree saját köszönőoldala jön.
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  form?.addEventListener('submit', async (e) => {
+    if (!form.checkValidity()) return;
+    e.preventDefault();
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+    if (btn) { btn.disabled = true; btn.textContent = 'Küldés…'; }
+    const show = (ok: boolean) => {
+      if (!status) return;
+      status.textContent = ok ? form.dataset.success! : form.dataset.error!;
+      status.className = `border-l-4 p-3 font-medium ${ok ? 'border-green-700 bg-green-50 text-green-900' : 'border-red-700 bg-red-50 text-red-900'}`;
+    };
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      show(res.ok);
+      if (res.ok) form.reset();
+    } catch {
+      show(false);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Üzenet küldése →'; }
+    }
+  });
+</script>
