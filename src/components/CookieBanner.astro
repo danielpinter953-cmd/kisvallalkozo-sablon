@@ -1,0 +1,50 @@
+---
+// Csak akkor kerül az oldalra, ha site.json -> analytics.enabled = true.
+// Az analitika szkript KIZÁRÓLAG elfogadás után töltődik be.
+import { site } from '../lib/site';
+const cfg = { provider: site.analytics.provider, id: site.analytics.id };
+---
+<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Süti-értesítő" hidden
+  class="fixed inset-x-3 bottom-[80px] z-50 mx-auto max-w-xl border-2 border-ink bg-surface p-5 shadow-[6px_6px_0_var(--brand-ink)] md:bottom-6">
+  <p class="font-heading text-lg font-extrabold">Sütiket használunk</p>
+  <p class="mt-1 text-sm text-ink/80">Látogatottsági statisztikához (analitika) sütiket használnánk, de csak az Ön engedélyével. Részletek az <a href="/adatkezeles" class="underline">adatkezelési tájékoztatóban</a>.</p>
+  <div class="mt-4 flex flex-wrap gap-3">
+    <button type="button" data-consent="granted" class="btn btn-primary !py-2.5">Elfogadom</button>
+    <button type="button" data-consent="denied" class="btn btn-ghost !py-2.5">Csak a szükségesek</button>
+  </div>
+</div>
+<script is:inline define:vars={{ cfg }}>
+  (function () {
+    var KEY = 'cookie-consent';
+    var banner = document.getElementById('cookie-banner');
+    function loadAnalytics() {
+      if (window.__analyticsLoaded || !cfg.id) return;
+      window.__analyticsLoaded = true;
+      if (cfg.provider === 'ga4') {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.id);
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', cfg.id, { anonymize_ip: true });
+      }
+    }
+    function decide(value) {
+      try { localStorage.setItem(KEY, value); } catch (e) {}
+      banner.hidden = true;
+      if (value === 'granted') loadAnalytics();
+    }
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'granted') loadAnalytics();
+    else if (!saved) banner.hidden = false;
+    banner.querySelectorAll('[data-consent]').forEach(function (b) {
+      b.addEventListener('click', function () { decide(b.getAttribute('data-consent')); });
+    });
+    document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+      b.addEventListener('click', function () { banner.hidden = false; });
+    });
+  })();
+</script>

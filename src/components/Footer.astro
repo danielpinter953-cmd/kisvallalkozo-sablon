@@ -1,0 +1,45 @@
+---
+import { site, fullAddress } from '../lib/site';
+import Logo from './Logo.astro';
+import OpeningHours from './OpeningHours.astro';
+const year = new Date().getFullYear();
+---
+<footer class="bg-ink text-paper">
+  <div class="hazard h-2" aria-hidden="true"></div>
+  <div class="wrap grid gap-10 py-14 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <Logo light />
+      <p class="mt-5 max-w-sm text-paper/75">{site.business.description}</p>
+      {site.social.length > 0 && (
+        <ul class="mt-6 flex flex-wrap gap-3">
+          {site.social.map((s) => (
+            <li><a href={s.url} target="_blank" rel="noopener" class="inline-block border border-paper/30 px-3 py-1.5 text-sm font-bold hover:border-accent hover:text-accent">{s.label}</a></li>
+          ))}
+        </ul>
+      )}
+    </div>
+    <div class="md:col-span-3">
+      <h2 class="eyebrow mb-4 text-accent">Elérhetőség</h2>
+      <address class="space-y-2 not-italic text-paper/85">
+        <p><a href={site.contact.mapsLink} target="_blank" rel="noopener" class="hover:text-accent">{fullAddress()}</a></p>
+        <p><a href={`tel:${site.business.phone}`} class="font-bold hover:text-accent">{site.business.phoneDisplay}</a></p>
+        <p><a href={`mailto:${site.business.email}`} class="break-all hover:text-accent">{site.business.email}</a></p>
+      </address>
+    </div>
+    <div class="md:col-span-4">
+      <h2 class="eyebrow mb-4 text-accent">Nyitvatartás</h2>
+      <OpeningHours dark />
+    </div>
+  </div>
+  <div class="border-t border-paper/15">
+    <div class="wrap flex flex-col gap-3 py-6 text-sm text-paper/65 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {site.business.legalName}</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <li><a href="/szolgaltatasok" class="hover:text-paper">Szolgáltatások</a></li>
+        <li><a href="/kapcsolat" class="hover:text-paper">Kapcsolat</a></li>
+        <li><a href="/adatkezeles" class="hover:text-paper">Adatkezelési tájékoztató</a></li>
+        {site.analytics.enabled && <li><button type="button" data-cookie-settings class="hover:text-paper">Süti-beállítások</button></li>}
+      </ul>
+    </div>
+  </div>
+</footer>
