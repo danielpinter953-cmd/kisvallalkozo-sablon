@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { site } from '../lib/site';
+const seo = site.seo.pages.services;
+const items = site.services.items as Array<{ name: string; description: string; price: string; featured?: boolean }>;
+---
+<BaseLayout title={seo.title} description={seo.description}>
+  <section class="grain border-b-2 border-ink">
+    <div class="wrap grid gap-6 py-12 md:grid-cols-12 md:py-20">
+      <div class="md:col-span-8">
+        <p class="eyebrow text-primary-dark">Szolgáltatások és árak</p>
+        <h1 class="mt-4 text-5xl font-extrabold sm:text-6xl lg:text-7xl">Árlista, rejtett tételek nélkül.</h1>
+      </div>
+      <p class="self-end text-lg text-ink/80 md:col-span-4">{site.services.intro}</p>
+    </div>
+  </section>
+
+  <section class="py-12 md:py-20" aria-label="Árlista">
+    <div class="wrap">
+      <ol class="border-t-2 border-ink">
+        {items.map((s, i) => (
+          <li class:list={['grid gap-x-8 gap-y-2 border-b border-line py-7 md:grid-cols-12 md:items-baseline', s.featured && 'bg-accent/20 -mx-5 px-5 sm:-mx-8 sm:px-8']}>
+            <span class="font-heading text-sm font-bold tabular-nums text-muted md:col-span-1">{String(i + 1).padStart(2, '0')}</span>
+            <div class="md:col-span-7">
+              <h2 class="text-2xl font-extrabold sm:text-3xl">
+                {s.name}
+                {s.featured && <span class="ml-2 inline-block -translate-y-1 bg-ink px-2 py-0.5 align-middle font-body text-xs font-bold uppercase tracking-wider text-paper">Népszerű</span>}
+              </h2>
+              <p class="mt-2 max-w-xl text-ink/75">{s.description}</p>
+            </div>
+            <p class="font-heading text-xl font-extrabold tabular-nums sm:text-2xl md:col-span-4 md:text-right">{s.price}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        <p class="text-ink/75 md:col-span-7">Nem találja a listában, amire szüksége van? Hívjon vagy írjon, és megmondjuk, vállaljuk-e, mennyi idő és mennyibe kerül.</p>
+        <div class="flex flex-col gap-3 sm:flex-row md:col-span-5 md:justify-end">
+          <a href={`tel:${site.business.phone}`} class="btn btn-primary">Hívás: {site.business.phoneDisplay}</a>
+          <a href="/kapcsolat" class="btn btn-ghost">Árajánlatot kérek</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <ContactCTA />
+</BaseLayout>

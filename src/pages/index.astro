@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ServicesPreview from '../components/ServicesPreview.astro';
+import WhyUs from '../components/WhyUs.astro';
+import Reviews from '../components/Reviews.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { site } from '../lib/site';
+const seo = site.seo.pages.home;
+---
+<BaseLayout title={seo.title} description={seo.description}>
+  <Hero />
+  <ServicesPreview />
+  <WhyUs />
+  <Reviews />
+  <ContactCTA />
+</BaseLayout>
