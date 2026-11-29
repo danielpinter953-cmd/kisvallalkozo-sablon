@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { site, pageTitle, absUrl, googleFontsUrl, themeCss, localBusinessSchema, cleanPath } from '../lib/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileCallBar from '../components/MobileCallBar.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  ogType?: string;
+}
+
+const { title, description = site.business.description, noindex = false, ogType = 'website' } = Astro.props;
+const fullTitle = pageTitle(title);
+const canonical = absUrl(cleanPath(Astro.url.pathname));
+const ogImage = absUrl(site.site.ogImage);
+const schema = JSON.stringify(localBusinessSchema());
+---
+<!doctype html>
+<html lang={site.site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content={site.theme.colors.ink} />
+    <link rel="icon" href={site.site.favicon} type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.business.name} />
+    <meta property="og:locale" content={site.site.locale} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={googleFontsUrl()} />
+    <style is:inline set:html={themeCss()}></style>
+    <script type="application/ld+json" is:inline set:html={schema}></script>
+  </head>
+  <body class="flex min-h-screen flex-col pb-[68px] md:pb-0">
+    <a href="#tartalom" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Ugrás a tartalomra</a>
+    <Header />
+    <main id="tartalom" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <MobileCallBar />
+    {site.analytics.enabled && <CookieBanner />}
+  </body>
+</html>

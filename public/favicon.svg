@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Csavarház logó">
+  <rect width="64" height="64" rx="4" fill="#15171C"/>
+  <path d="M32 9l5 8.6 9.8-2.1 1.3 9.9 9 4.4-4.6 8.9 4.6 8.9-9 4.4-1.3 9.9-9.8-2.1L32 59l-5-8.6-9.8 2.1-1.3-9.9-9-4.4 4.6-8.9-4.6-8.9 9-4.4 1.3-9.9 9.8 2.1z" fill="#C8431A" transform="translate(32 34) scale(.82) translate(-32 -34)"/>
+  <circle cx="32" cy="34" r="8.5" fill="#15171C"/>
+  <path d="M28 34h8M32 30v8" stroke="#F2C230" stroke-width="3" stroke-linecap="square"/>
+</svg>

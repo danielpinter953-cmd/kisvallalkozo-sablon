@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* A színek és betűtípusok a site.json-ből jönnek (BaseLayout -> :root CSS változók).
+   Itt csak hozzákötjük őket a Tailwind témához, így pl. bg-primary, text-ink, font-heading használható. */
+@theme inline {
+  --color-primary: var(--brand-primary);
+  --color-primary-contrast: var(--brand-primary-contrast);
+  --color-primary-dark: var(--brand-primary-dark);
+  --color-ink: var(--brand-ink);
+  --color-ink-soft: var(--brand-ink-soft);
+  --color-paper: var(--brand-paper);
+  --color-surface: var(--brand-surface);
+  --color-muted: var(--brand-muted);
+  --color-line: var(--brand-line);
+  --color-accent: var(--brand-accent);
+  --font-heading: var(--brand-font-heading);
+  --font-body: var(--brand-font-body);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--brand-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection { background: var(--brand-accent); color: var(--brand-ink); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .eyebrow {
+    @apply font-heading text-xs font-bold uppercase;
+    letter-spacing: 0.18em;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-heading font-bold text-base px-6 py-3.5 transition-[transform,background-color,color] duration-150;
+    border-radius: 2px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { @apply bg-primary text-primary-contrast hover:bg-primary-dark; }
+  .btn-ghost { @apply border-2 border-current hover:bg-ink hover:text-paper; }
+  .btn-ghost-light { @apply border-2 border-paper/70 text-paper hover:bg-paper hover:text-ink; }
+  /* Figyelmeztető csík – a műhely-hangulathoz; site.json színeiből */
+  .hazard {
+    background: repeating-linear-gradient(-45deg, var(--brand-accent) 0 14px, var(--brand-ink) 14px 28px);
+  }
+  .grain {
+    background-image: radial-gradient(color-mix(in srgb, var(--brand-ink) 9%, transparent) 1px, transparent 1px);
+    background-size: 5px 5px;
+  }
+  .prose-legal h2 { @apply text-2xl sm:text-3xl font-extrabold mt-12 mb-4; }
+  .prose-legal h3 { @apply text-lg font-bold mt-6 mb-2; }
+  .prose-legal p, .prose-legal li { @apply text-ink/85; }
+  .prose-legal p { @apply mb-4; }
+  .prose-legal ul { @apply list-disc pl-6 mb-4 space-y-1; }
+  .prose-legal mark { @apply bg-accent/60 text-ink px-1; }
+  .prose-legal a { @apply underline decoration-primary decoration-2 underline-offset-2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
