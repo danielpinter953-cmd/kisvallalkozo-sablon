@@ -1,0 +1,38 @@
+---
+import { site } from '../lib/site';
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
+const hours = site.openingHours as Array<{ label: string; days: string[]; opens?: string; closes?: string; closed?: boolean }>;
+---
+<div data-hours={JSON.stringify(hours)} class="opening-hours">
+  <p class={`open-status mb-3 hidden items-center gap-2 font-heading text-sm font-bold`} aria-live="polite">
+    <span class="dot inline-block h-2.5 w-2.5 rounded-full"></span><span class="txt"></span>
+  </p>
+  <dl class="divide-y" class:list={[dark ? 'divide-paper/15' : 'divide-line']}>
+    {hours.map((h) => (
+      <div class="flex items-baseline justify-between gap-4 py-2.5">
+        <dt class="font-medium">{h.label}</dt>
+        <dd class:list={['tabular-nums font-heading font-bold', h.closed && (dark ? 'text-paper/60' : 'text-muted')]}>{h.closed ? 'Zárva' : `${h.opens} – ${h.closes}`}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+<script>
+  // "Most nyitva / zárva" jelzés a site.json nyitvatartásából, budapesti idő szerint.
+  const tz = 'Europe/Budapest';
+  document.querySelectorAll<HTMLElement>('.opening-hours').forEach((el) => {
+    const hours = JSON.parse(el.dataset.hours || '[]');
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz, weekday: 'long', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
+    const day = parts.find((p) => p.type === 'weekday')?.value;
+    const hm = `${parts.find((p) => p.type === 'hour')?.value}:${parts.find((p) => p.type === 'minute')?.value}`;
+    const today = hours.find((h: any) => h.days.includes(day));
+    const open = today && !today.closed && hm >= today.opens && hm < today.closes;
+    const status = el.querySelector<HTMLElement>('.open-status');
+    if (!status) return;
+    status.classList.remove('hidden');
+    status.classList.add('flex');
+    status.querySelector<HTMLElement>('.dot')!.style.background = open ? '#22a35a' : '#c0392b';
+    status.querySelector<HTMLElement>('.txt')!.textContent = open ? `Most nyitva, ${today.closes}-ig` : 'Most zárva';
+  });
+</script>

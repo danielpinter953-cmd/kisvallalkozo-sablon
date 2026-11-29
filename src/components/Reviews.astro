@@ -1,0 +1,32 @@
+---
+// Vélemények helye. Kikapcsolható: site.json -> reviews.enabled = false
+import { site } from '../lib/site';
+const r = site.reviews;
+const [main, ...others] = r.items;
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
+---
+{r.enabled && r.items.length > 0 && (
+  <section class="py-16 md:py-24" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <h2 id="reviews-title" class="text-4xl font-extrabold sm:text-5xl">{r.title}</h2>
+      {r.note && <p class="mt-3 inline-block bg-accent/40 px-2 py-1 text-sm font-medium">{r.note}</p>}
+      <div class="mt-10 grid gap-10 md:grid-cols-12">
+        <figure class="md:col-span-7">
+          <p class="text-2xl tracking-widest text-primary-dark" aria-label={`${main.rating} csillag az 5-ből`}>{stars(main.rating)}</p>
+          <blockquote class="mt-4 font-heading text-2xl font-bold leading-snug sm:text-3xl md:text-4xl">„{main.text}”</blockquote>
+          <figcaption class="mt-6 font-medium text-muted">— {main.name}, {main.source}</figcaption>
+        </figure>
+        <div class="space-y-6 md:col-span-5 md:border-l-2 md:border-ink md:pl-10">
+          {others.map((o) => (
+            <figure class="border-b border-line pb-6 last:border-0">
+              <p class="tracking-widest text-primary-dark" aria-label={`${o.rating} csillag az 5-ből`}>{stars(o.rating)}</p>
+              <blockquote class="mt-2 text-lg">„{o.text}”</blockquote>
+              <figcaption class="mt-3 text-sm font-bold">{o.name} <span class="font-normal text-muted">· {o.source}</span></figcaption>
+            </figure>
+          ))}
+          {r.googleReviewsUrl && <a href={r.googleReviewsUrl} target="_blank" rel="noopener" class="inline-block font-heading font-bold text-primary-dark underline decoration-2 underline-offset-4">Összes vélemény a Google-ön →</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+)}
