@@ -1,0 +1,191 @@
+{
+  "_megjegyzes": "Ez az EGYETLEN ügyfélspecifikus fájl. Új ügyfélnél ezt és a public/images mappa képeit kell cserélni. Útmutató: UJ-UGYFEL.md",
+  "site": {
+    "url": "https://csavarhaz.example",
+    "lang": "hu",
+    "locale": "hu_HU",
+    "logo": "/images/logo.svg",
+    "favicon": "/favicon.svg",
+    "heroImage": "/images/hero.svg",
+    "heroImageAlt": "Illusztráció: emelőn álló autó a műhelyben",
+    "ogImage": "/images/og-image.png"
+  },
+  "business": {
+    "type": "AutoRepair",
+    "name": "Csavarház Autószerviz",
+    "shortName": "Csavarház",
+    "legalName": "Csavarház Kft. (kitalált mintacég)",
+    "slogan": "Őszinte szerelők. Előre megmondott árak.",
+    "description": "Családi autószerviz 2004 óta: műszaki vizsga, fék, futómű, klíma és diagnosztika minden márkához, előre egyeztetett áron.",
+    "phone": "+36301234567",
+    "phoneDisplay": "+36 30 123 4567",
+    "email": "iroda@csavarhaz.example",
+    "address": {
+      "street": "Minta utca 14.",
+      "city": "Budaörs",
+      "postalCode": "2040",
+      "region": "Pest",
+      "country": "HU"
+    },
+    "geo": { "lat": 47.4621, "lng": 18.9580 },
+    "priceRange": "$$",
+    "foundingYear": 2004
+  },
+  "theme": {
+    "colors": {
+      "primary": "#C8431A",
+      "primaryContrast": "#FFFFFF",
+      "primaryDark": "#9A320F",
+      "ink": "#15171C",
+      "inkSoft": "#2A2E37",
+      "paper": "#F3EFE6",
+      "surface": "#FFFFFF",
+      "muted": "#5B5F68",
+      "line": "#D9D2C3",
+      "accent": "#F2C230"
+    },
+    "fonts": {
+      "heading": { "family": "Bricolage Grotesque", "weights": "500;700;800", "fallback": "'Arial Narrow', system-ui, sans-serif" },
+      "body": { "family": "Public Sans", "weights": "400;500;700", "fallback": "system-ui, -apple-system, 'Segoe UI', sans-serif" }
+    }
+  },
+  "seo": {
+    "titleTemplate": "%s | Csavarház Autószerviz Budaörs",
+    "pages": {
+      "home": {
+        "title": "Autószerviz Budaörsön – műszaki vizsga, fék, klíma",
+        "description": "Családi autószerviz Budaörsön 2004 óta. Műszaki vizsga, fékjavítás, futómű, klíma és diagnosztika előre megmondott áron. Hívjon most!"
+      },
+      "services": {
+        "title": "Szolgáltatások és árak",
+        "description": "A Csavarház Autószerviz szolgáltatásai és irányárai: olajcsere, fék, futómű-beállítás, klímatöltés, hibakód-olvasás, műszaki vizsga."
+      },
+      "contact": {
+        "title": "Kapcsolat és nyitvatartás",
+        "description": "Kérjen időpontot vagy árajánlatot a Csavarház Autószerviztől Budaörsön. Telefon, e-mail, térkép és nyitvatartás egy helyen."
+      },
+      "privacy": {
+        "title": "Adatkezelési tájékoztató",
+        "description": "A Csavarház Autószerviz adatkezelési tájékoztatója."
+      },
+      "notFound": {
+        "title": "Az oldal nem található",
+        "description": "A keresett oldal nem létezik vagy elköltözött."
+      }
+    }
+  },
+  "hero": {
+    "eyebrow": "Budaörs · minden márka · 2004 óta",
+    "title": "Megjavítjuk. Előre megmondjuk, mennyiért.",
+    "highlight": "mennyiért",
+    "subtitle": "Nálunk nincs meglepetés a számlán: átnézzük az autót, telefonon elmondjuk a hibát és az árat, és csak a jóváhagyása után szerelünk.",
+    "primaryCta": { "label": "Időpontot kérek", "href": "/kapcsolat" },
+    "secondaryCta": { "label": "Árak megtekintése", "href": "/szolgaltatasok" },
+    "facts": [
+      { "value": "20+", "label": "év tapasztalat" },
+      { "value": "12 hó", "label": "garancia a munkára" },
+      { "value": "1 nap", "label": "a legtöbb javítás" }
+    ]
+  },
+  "services": {
+    "title": "Amit a legtöbbször kérnek tőlünk",
+    "intro": "Az árak irányárak bruttó összegben, az alkatrész ára külön számít. Pontos árat az autó átnézése után, a javítás előtt mondunk.",
+    "items": [
+      {
+        "name": "Műszaki vizsga felkészítés",
+        "description": "Átnézzük, kijavítjuk, és el is visszük vizsgára. Önnek csak a kulcsot kell leadnia.",
+        "price": "24 900 Ft-tól",
+        "featured": true
+      },
+      {
+        "name": "Olajcsere szűrőkkel",
+        "description": "Gyári előírás szerinti olaj, olaj- és levegőszűrő, szervizintervallum nullázás.",
+        "price": "18 900 Ft-tól"
+      },
+      {
+        "name": "Fékjavítás",
+        "description": "Betét, tárcsa, fékfolyadék, fékerő-mérés. Tengelyenként árazva.",
+        "price": "14 900 Ft / tengely"
+      },
+      {
+        "name": "Számítógépes diagnosztika",
+        "description": "Hibakód-olvasás és -értelmezés, élő adatos mérés, érthető magyarázattal.",
+        "price": "9 900 Ft"
+      },
+      {
+        "name": "Klímatöltés és fertőtlenítés",
+        "description": "Szivárgásvizsgálat, töltés, ózonos fertőtlenítés, pollenszűrő csere.",
+        "price": "19 900 Ft-tól"
+      },
+      {
+        "name": "Futómű-beállítás",
+        "description": "3D-s futóműállítás jegyzőkönyvvel, kátyú vagy gumicsere után ajánlott.",
+        "price": "16 900 Ft"
+      },
+      {
+        "name": "Gumiszerelés és centírozás",
+        "description": "Szerelés, centírozás, szelepcsere. Gumitárolás is kérhető.",
+        "price": "12 000 Ft / 4 kerék"
+      },
+      {
+        "name": "Vezérlés csere",
+        "description": "Szíj, görgők, vízpumpa egy menetben, gyári minőségű alkatrészekkel.",
+        "price": "Árajánlat alapján"
+      }
+    ]
+  },
+  "whyUs": {
+    "title": "Miért minket választanak?",
+    "items": [
+      { "title": "Előre megmondott ár", "text": "Javítás előtt felhívjuk, elmondjuk a hibát és a végösszeget. Az Ön jóváhagyása nélkül nem szerelünk." },
+      { "title": "Visszakapja a régi alkatrészt", "text": "Minden cserélt alkatrészt megmutatunk vagy odaadunk, hogy lássa, miért volt rá szükség." },
+      { "title": "Gyors, egynapos munka", "text": "A legtöbb javítással még aznap végzünk. Ha mégsem, előre szólunk." },
+      { "title": "12 hónap garancia", "text": "A munkánkra egy év garanciát adunk, az alkatrészekre a gyártói garancia érvényes." }
+    ]
+  },
+  "reviews": {
+    "enabled": true,
+    "title": "Akik már jártak nálunk",
+    "note": "MINTA VÉLEMÉNYEK – élesítés előtt cserélendő valódi, engedéllyel közölt véleményekre.",
+    "googleReviewsUrl": "https://www.google.com/maps",
+    "items": [
+      { "name": "Kovács Anna", "rating": 5, "text": "Előre megmondták, mennyibe kerül a fékjavítás, és pontosan annyit is fizettem. A régi betéteket is megmutatták. Végre egy szerviz, ahol nem érzem magam hülyének.", "source": "Google" },
+      { "name": "Tóth Gergely", "rating": 5, "text": "Reggel leadtam a műszaki vizsgára, délután már vizsgáztatva vittem haza. Profi és gyors.", "source": "Google" },
+      { "name": "Szabó Márta", "rating": 5, "text": "A klímát máshol kétszer töltötték, itt megtalálták a szivárgást. Korrekt ár, kedves csapat.", "source": "Facebook" }
+    ]
+  },
+  "openingHours": [
+    { "label": "Hétfő – Péntek", "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:30", "closes": "17:30" },
+    { "label": "Szombat", "days": ["Saturday"], "opens": "08:00", "closes": "12:00" },
+    { "label": "Vasárnap", "days": ["Sunday"], "closed": true }
+  ],
+  "contact": {
+    "formspreeEndpoint": "https://formspree.io/f/KITOLTENDO",
+    "ctaTitle": "Kérjen időpontot még ma",
+    "ctaText": "Hívjon, vagy írja meg, mi a gond az autóval. Munkanapokon egy órán belül visszajelzünk.",
+    "formSuccessMessage": "Köszönjük, megkaptuk az üzenetét! Hamarosan jelentkezünk.",
+    "formErrorMessage": "Hiba történt a küldés közben. Kérjük, próbálja újra, vagy hívjon minket telefonon.",
+    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Buda%C3%B6rs",
+    "mapsEmbedUrl": "https://www.google.com/maps?q=Buda%C3%B6rs&z=14&output=embed",
+    "formTopics": ["Időpontfoglalás", "Árajánlat kérés", "Műszaki vizsga", "Egyéb kérdés"]
+  },
+  "social": [
+    { "label": "Facebook", "url": "https://www.facebook.com/" },
+    { "label": "Instagram", "url": "https://www.instagram.com/" }
+  ],
+  "analytics": {
+    "enabled": false,
+    "provider": "ga4",
+    "id": "G-XXXXXXXXXX"
+  },
+  "privacy": {
+    "lastUpdated": "[KITÖLTENDŐ: dátum]",
+    "controllerName": "[KITÖLTENDŐ: cégnév]",
+    "controllerAddress": "[KITÖLTENDŐ: székhely]",
+    "companyRegNumber": "[KITÖLTENDŐ: cégjegyzékszám]",
+    "taxNumber": "[KITÖLTENDŐ: adószám]",
+    "dpoContact": "[KITÖLTENDŐ: adatvédelmi kapcsolattartó neve és elérhetősége]",
+    "hostingProvider": "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA",
+    "formProvider": "Formspree, Inc. (formspree.io)"
+  }
+}
