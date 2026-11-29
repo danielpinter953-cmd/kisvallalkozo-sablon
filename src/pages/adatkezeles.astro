@@ -1,0 +1,102 @@
+---
+// MAGYAR NYELVŰ VÁZLAT – jogi ellenőrzés nélkül nem végleges!
+// A [KITÖLTENDŐ] részeket ki kell tölteni (egy részük a site.json "privacy" blokkjából jön).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, fullAddress } from '../lib/site';
+const seo = site.seo.pages.privacy;
+const p = site.privacy;
+const b = site.business;
+const K = (t: string) => `[KITÖLTENDŐ: ${t}]`;
+---
+<BaseLayout title={seo.title} description={seo.description}>
+  <section class="grain border-b-2 border-ink">
+    <div class="wrap py-12 md:py-16">
+      <p class="eyebrow text-primary-dark">Jogi információk</p>
+      <h1 class="mt-4 text-4xl font-extrabold sm:text-6xl">Adatkezelési tájékoztató</h1>
+      <p class="mt-4 text-ink/75">Hatályos: <mark class="bg-accent/60 px-1">{p.lastUpdated}</mark></p>
+    </div>
+  </section>
+  <article class="wrap prose-legal max-w-3xl py-12 md:py-16">
+    <p class="border-l-4 border-accent bg-accent/20 p-4 text-sm"><strong>Vázlat.</strong> Ez a tájékoztató sablon. Élesítés előtt töltse ki a <mark>[KITÖLTENDŐ]</mark> részeket, és ellenőriztesse jogásszal vagy adatvédelmi szakemberrel.</p>
+
+    <h2>1. Az adatkezelő</h2>
+    <ul>
+      <li>Név: <mark>{p.controllerName}</mark></li>
+      <li>Székhely: <mark>{p.controllerAddress}</mark></li>
+      <li>Cégjegyzékszám: <mark>{p.companyRegNumber}</mark></li>
+      <li>Adószám: <mark>{p.taxNumber}</mark></li>
+      <li>Telephely: {fullAddress()}</li>
+      <li>E-mail: <a href={`mailto:${b.email}`}>{b.email}</a></li>
+      <li>Telefon: <a href={`tel:${b.phone}`}>{b.phoneDisplay}</a></li>
+      <li>Adatvédelmi kapcsolattartó: <mark>{p.dpoContact}</mark></li>
+    </ul>
+
+    <h2>2. A tájékoztató célja és jogszabályi háttere</h2>
+    <p>Jelen tájékoztató célja, hogy a weboldal látogatói és ügyfeleink átlátható tájékoztatást kapjanak személyes adataik kezeléséről. Az adatkezelés az Európai Parlament és a Tanács (EU) 2016/679 rendelete (GDPR), valamint az információs önrendelkezési jogról és az információszabadságról szóló 2011. évi CXII. törvény (Infotv.) alapján történik.</p>
+
+    <h2>3. Kezelt adatok és adatkezelési célok</h2>
+    <h3>3.1. Kapcsolatfelvételi űrlap és e-mail</h3>
+    <ul>
+      <li>Kezelt adatok: név, telefonszám, e-mail-cím (opcionális), az üzenet tartalma, a beküldés időpontja.</li>
+      <li>Cél: a megkeresés megválaszolása, időpont-egyeztetés, árajánlat adása.</li>
+      <li>Jogalap: az érintett hozzájárulása (GDPR 6. cikk (1) a)), illetve szerződéskötést megelőző lépések (GDPR 6. cikk (1) b)).</li>
+      <li>Megőrzési idő: <mark>{K('pl. a megkeresés lezárását követő 1 év')}</mark></li>
+    </ul>
+    <h3>3.2. Telefonos kapcsolatfelvétel</h3>
+    <ul>
+      <li>Kezelt adatok: telefonszám, név, a beszélgetés során megadott, a szolgáltatáshoz szükséges adatok (pl. gépjármű típusa, rendszáma).</li>
+      <li>Jogalap: szerződéskötést megelőző lépések, szerződés teljesítése (GDPR 6. cikk (1) b)).</li>
+      <li>Megőrzési idő: <mark>{K('megőrzési idő')}</mark></li>
+    </ul>
+    <h3>3.3. Szolgáltatás teljesítése, számlázás</h3>
+    <ul>
+      <li>Kezelt adatok: név, cím, adószám (cég esetén), a gépjármű adatai, a munkalap és a számla adatai.</li>
+      <li>Jogalap: szerződés teljesítése és jogi kötelezettség (GDPR 6. cikk (1) b) és c)); a számviteli bizonylatokat a számvitelről szóló 2000. évi C. törvény 169. §-a alapján 8 évig őrizzük meg.</li>
+    </ul>
+    {site.analytics.enabled ? (
+      <>
+        <h3>3.4. Sütik és látogatottság-mérés</h3>
+        <p>A weboldal az Ön hozzájárulása esetén analitikai sütiket használ ({site.analytics.provider === 'ga4' ? 'Google Analytics 4, Google Ireland Ltd.' : site.analytics.provider}) a látogatottság mérésére. Hozzájárulását bármikor visszavonhatja az oldal alján található „Süti-beállítások” gombbal.</p>
+        <ul>
+          <li>Jogalap: hozzájárulás (GDPR 6. cikk (1) a)).</li>
+          <li>Megőrzési idő: <mark>{K('pl. 14 hónap')}</mark></li>
+        </ul>
+      </>
+    ) : (
+      <>
+        <h3>3.4. Sütik</h3>
+        <p>A weboldal jelenleg nem használ analitikai vagy marketing célú sütiket. A beágyazott Google Térkép a Google saját sütijeit használhatja; erről a <a href="https://policies.google.com/privacy?hl=hu" target="_blank" rel="noopener">Google adatvédelmi irányelveiben</a> tájékozódhat.</p>
+      </>
+    )}
+
+    <h2>4. Adatfeldolgozók</h2>
+    <ul>
+      <li>Tárhelyszolgáltató: {p.hostingProvider}</li>
+      <li>Űrlapkezelő szolgáltató: {p.formProvider}</li>
+      <li>E-mail szolgáltató: <mark>{K('pl. Google Workspace / tárhelyszolgáltató levelezése')}</mark></li>
+      <li>Könyvelő: <mark>{K('könyvelő neve, címe')}</mark></li>
+    </ul>
+    <p>Egyes adatfeldolgozók az Európai Gazdasági Térségen kívül (pl. USA) is kezelhetnek adatokat. Ilyen esetben az adattovábbítás az Európai Bizottság megfelelőségi határozata (EU–USA adatvédelmi keretrendszer) vagy általános szerződési feltételek alapján történik.</p>
+
+    <h2>5. Az Ön jogai</h2>
+    <ul>
+      <li>tájékoztatáshoz és hozzáféréshez való jog,</li>
+      <li>helyesbítéshez való jog,</li>
+      <li>törléshez való jog („elfeledtetéshez való jog”),</li>
+      <li>az adatkezelés korlátozásához való jog,</li>
+      <li>adathordozhatósághoz való jog,</li>
+      <li>tiltakozáshoz való jog,</li>
+      <li>a hozzájárulás bármikori visszavonásának joga.</li>
+    </ul>
+    <p>Kérelmét a fenti elérhetőségeken nyújthatja be; arra legkésőbb egy hónapon belül válaszolunk.</p>
+
+    <h2>6. Adatbiztonság</h2>
+    <p>Megfelelő technikai és szervezési intézkedésekkel gondoskodunk az adatok biztonságáról (titkosított HTTPS-kapcsolat, hozzáférés-korlátozás). <mark>{K('további belső intézkedések, ha vannak')}</mark></p>
+
+    <h2>7. Jogorvoslat</h2>
+    <p>Ha úgy érzi, hogy adatai kezelése sérti a jogszabályokat, panaszt tehet a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (NAIH, 1055 Budapest, Falk Miksa utca 9–11., <a href="https://www.naih.hu" target="_blank" rel="noopener">www.naih.hu</a>, ugyfelszolgalat@naih.hu), illetve bírósághoz fordulhat. Kérjük, előbb keressen meg minket, hogy a problémát közösen orvosolhassuk.</p>
+
+    <h2>8. A tájékoztató módosítása</h2>
+    <p>Fenntartjuk a jogot a tájékoztató módosítására. A mindenkor hatályos változat ezen az oldalon érhető el.</p>
+  </article>
+</BaseLayout>

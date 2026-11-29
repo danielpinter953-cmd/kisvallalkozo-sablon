@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/site';
+const seo = site.seo.pages.notFound;
+---
+<BaseLayout title={seo.title} description={seo.description} noindex>
+  <section class="grain">
+    <div class="wrap flex min-h-[60vh] flex-col justify-center py-16">
+      <p class="font-heading text-[7rem] font-extrabold leading-none text-primary sm:text-[11rem]" aria-hidden="true">404</p>
+      <h1 class="mt-2 text-4xl font-extrabold sm:text-5xl">Ez az oldal lerobbant.</h1>
+      <p class="mt-4 max-w-lg text-lg text-ink/75">A keresett oldal nem létezik vagy elköltözött. Kezdje a főoldalról, vagy hívjon minket.</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="/" class="btn btn-primary">Vissza a főoldalra</a>
+        <a href={`tel:${site.business.phone}`} class="btn btn-ghost">{site.business.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
